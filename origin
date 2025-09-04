@@ -1,0 +1,19 @@
+from transformers import pipeline 
+
+print("Loading whisper model")
+speechreg = pipeline("automatic-speech-recognition", model = "openai/whisper-tiny")
+
+Audiofile = "trial.mp3"
+
+transcription = speechreg(Audiofile)
+
+print ("Transcript:")
+print (transcription["text"])
+print ("-" * 40)
+
+summarizer = pipeline("summarization", model = "facebook/bart-large-cnn")
+summary = summarizer(transcription["text"], min_length = 20)
+
+print ("Summarization:")
+print (summary[0]["summary_text"])
+
